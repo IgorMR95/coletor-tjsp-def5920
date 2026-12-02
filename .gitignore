@@ -1,0 +1,18 @@
+node_modules/
+out/
+out-tests/
+release/
+python-runtime/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+# credenciais nunca entram no repositório
+*.json.key
+*-key.json
+raiox-bq-key.json
+.env
+.env.*
+build.log
+dist.log
+tc_*.log
+smoke_*.log

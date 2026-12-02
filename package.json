@@ -1,0 +1,81 @@
+{
+  "name": "coletor-tjsp",
+  "version": "1.0.0",
+  "description": "Coletor TJSP — protótipo acadêmico (DEF5920, FD-USP): jurimetria e triagem patrimonial com dados públicos (DJEN, DataJud, e-SAJ, Receita e bases abertas).",
+  "main": "./out/main/index.js",
+  "author": "Igor Moraes Rocha",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "start": "electron-vite preview",
+    "dist": "electron-vite build && electron-builder --win",
+    "gen-data": "node scripts/gen-data.mjs",
+    "test": "esbuild tests/sinais.test.ts --bundle --platform=node --format=cjs --outfile=out-tests/sinais.test.cjs --log-level=warning && node --test out-tests/"
+  },
+  "dependencies": {
+    "@google/genai": "^1.3.0",
+    "linkedom": "^0.18.5",
+    "recharts": "^2.15.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "@types/react": "^18.3.10",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "electron": "^31.7.0",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^2.3.0",
+    "html-to-image": "^1.11.11",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
+    "lucide-react": "^0.453.0",
+    "postcss": "^8.4.47",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8"
+  },
+  "build": {
+    "appId": "br.usp.def5920.coletortjsp",
+    "productName": "Coletor TJSP",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      },
+      {
+        "from": "python-runtime",
+        "to": "python"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "artifactName": "Coletor-TJSP-DEF5920-Setup-${version}.${ext}"
+  }
+}
