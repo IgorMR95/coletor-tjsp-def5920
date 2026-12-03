@@ -3,6 +3,8 @@
 Protótipo da entrega final da disciplina DEF5920 (modalidade D — aplicativo, protótipo ou ferramenta de apoio decisório).
 Autor: Igor Moraes Rocha.
 
+> **Uso exclusivamente acadêmico.** Este repositório está público apenas para a avaliação da disciplina. **É proibido vender, explorar comercialmente, reproduzir, modificar ou redistribuir** o código ou o programa, no todo ou em parte, sem autorização prévia e por escrito do autor. Todos os direitos reservados — veja [LICENSE](LICENSE).
+
 **Pergunta orientadora:** é possível desenvolver uma aplicação útil para a prática jurídica do dia a dia, especialmente na execução, utilizando apenas bases de dados públicas?
 
 ## O que o aplicativo faz
@@ -65,3 +67,7 @@ O instalador oficial é montado pelo GitHub Actions (`.github/workflows/instalad
 ## Nota sobre uso de IA
 
 O código foi escrito com assistência do Claude Code (Anthropic), agente de programação; cada funcionalidade foi verificada por execução real contra as fontes, e as regras foram revisadas pelo autor.
+
+## Licença
+
+Todos os direitos reservados. Uso permitido apenas para avaliação, ensino e pesquisa acadêmica sem fins lucrativos; qualquer uso comercial, venda, reprodução ou redistribuição depende de autorização escrita do autor. Termos completos em [LICENSE](LICENSE).

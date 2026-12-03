@@ -77,5 +77,7 @@
       "uninstallerIcon": "build/icon.ico"
     },
     "artifactName": "Coletor-TJSP-DEF5920-Setup-${version}.${ext}"
-  }
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true
 }
