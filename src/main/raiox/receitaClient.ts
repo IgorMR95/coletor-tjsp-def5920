@@ -71,7 +71,7 @@ export async function ficha(q: PerfilQuery): Promise<PerfilFicha> {
 export async function acoes(q: PerfilQuery, onProgress?: RaioxProgress): Promise<PerfilAcoes | { erro: string }> {
   const alvo = (q.nome || '').trim()
   if (!alvo) return { erro: 'Sem alvo para as ações.' }
-  const maxProcessos = q.max === 0 ? 0 : q.max && q.max > 0 ? q.max : 300
+  const maxProcessos = Math.min(200, q.max && q.max > 0 ? q.max : 50)
   const d = await coletarEntidade({ tipo: 'parte', query: alvo, maxProcessos }, onProgress)
   return mapAcoes(d)
 }

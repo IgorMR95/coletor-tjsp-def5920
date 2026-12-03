@@ -82,7 +82,7 @@ export async function runCollection(
     progress({ stage: 'cjpg', message: 'Buscando julgados no CJPG...', percentage: 5 })
     cjpgGlobal = await searchCJPG(
       params,
-      limites.maxResultados, // 0 = sem limite (puxa tudo)
+      Math.min(200, limites.maxResultados > 0 ? limites.maxResultados : 50), // versão acadêmica: teto de 200
       dMax,
       retries,
       (page, totalPages, collected) =>
@@ -121,7 +121,7 @@ export async function runCollection(
       mode: opts.mode,
       query: opts.query,
       foro: opts.foro,
-      maxResultados: limites.maxResultados,
+      maxResultados: Math.min(200, limites.maxResultados > 0 ? limites.maxResultados : 50),
       delayMin: dMin,
       delayMax: dMax,
       retries,

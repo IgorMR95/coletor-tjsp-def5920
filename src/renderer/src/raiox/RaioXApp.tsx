@@ -3,6 +3,7 @@ import { Building2, Search, ChevronRight, Loader2 } from 'lucide-react'
 import type { PerfilFicha, PerfilAcoes } from '@shared/raiox'
 import { digitos, fmtCNPJ, cnpjMatriz } from '@shared/raiox'
 import { PerfilView } from './PerfilView'
+import QuantidadeProcessos from '../components/QuantidadeProcessos'
 
 type No = { kind: 'empresa' | 'socio'; label: string; cnpj?: string; nome?: string; max: number }
 const chave = (n: No): string => (n.cnpj ? 'c:' + n.cnpj : 'n:' + (n.nome || '').toUpperCase()) + '|' + n.max
@@ -10,7 +11,7 @@ type AcoesRes = PerfilAcoes | { erro: string }
 
 export const RaioXApp: React.FC = () => {
   const [busca, setBusca] = useState('')
-  const [limite, setLimite] = useState(50) // campo aberto; 0 = todos
+  const [limite, setLimite] = useState(50) // 20/50/100/200, com tempo estimado
   const [trilha, setTrilha] = useState<No[]>([])
   // Fase 1 (rápida): ficha da Receita. Fase 2 (lenta): ações judiciais (ao fundo).
   const [ficha, setFicha] = useState<PerfilFicha | null>(null)
@@ -153,16 +154,6 @@ export const RaioXApp: React.FC = () => {
               className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
             />
           </div>
-          <div className="flex items-center gap-1.5" title="Máximo de processos distintos a analisar. 0 = todos. Quanto maior, mais completo e mais lento.">
-            <label className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Máx.</label>
-            <input
-              type="number"
-              min={0}
-              value={limite}
-              onChange={(e) => setLimite(Math.max(0, Number(e.target.value) || 0))}
-              className="w-20 rounded-lg border border-slate-300 bg-white px-2 py-2.5 text-sm text-slate-700 outline-none focus:border-brand-500"
-            />
-          </div>
           <button
             onClick={consultar}
             className="flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700"
@@ -170,10 +161,10 @@ export const RaioXApp: React.FC = () => {
             <Search size={16} /> Consultar
           </button>
         </div>
-        <p className="mt-2 text-[11.5px] text-slate-400">
-          <b>Máx.</b> = quantos processos distintos analisar (0 = todos). A ficha aparece na hora; as ações carregam ao
-          fundo (o DataJud é lento). Padrão: 200.
-        </p>
+        <div className="mt-3 max-w-md">
+          <QuantidadeProcessos valor={limite} onChange={setLimite} modo="api" rotulo="Processos a analisar" />
+          <p className="mt-1 text-[11px] text-slate-400">A ficha da empresa aparece na hora; as ações judiciais carregam ao fundo.</p>
+        </div>
         {basesMsg && (
           <div className="mt-2 flex items-center gap-2 rounded-md bg-brand-50 px-3 py-1.5 text-[11.5px] text-brand-700">
             <Loader2 size={13} className="animate-spin" /> Atualizando bases públicas ao fundo: {basesMsg}

@@ -1,6 +1,6 @@
 {
   "name": "coletor-tjsp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Coletor TJSP — protótipo acadêmico (DEF5920, FD-USP): jurimetria e triagem patrimonial com dados públicos (DJEN, DataJud, e-SAJ, Receita e bases abertas).",
   "main": "./out/main/index.js",
   "author": "Igor Moraes Rocha",

@@ -41,11 +41,11 @@ Veredito: baixa posterior → **Desconsideração**; peso ≥ 40 → **Atenção
 
 ## Instalar e usar
 
-Baixe o instalador `Coletor-TJSP-DEF5920-Setup-1.0.0.exe` na página **Releases** do repositório e execute. O Windows pode avisar que o arquivo não é assinado: clique em "Mais informações" → "Executar assim mesmo". Não é preciso instalar Python, Node nem R: o Python usado nos relatórios já vem embutido.
+Baixe o instalador `Coletor-TJSP-DEF5920-Setup-1.0.1.exe` na página **Releases** do repositório e execute. O Windows pode avisar que o arquivo não é assinado: clique em "Mais informações" → "Executar assim mesmo". Não é preciso instalar Python, Node nem R: o Python usado nos relatórios já vem embutido.
 
 ### Roteiro rápido para avaliação (cerca de 5 minutos)
 
-1. **Busca nacional (DJEN + DataJud):** na tela inicial, abra **Jurimetria**, escolha a aba **Coletar com API (DJEN + DataJud)**, tipo de pesquisa **Parte**, digite `Jundiaí Shopping Center Ltda`, mantenha o limite padrão (50 processos) e gere o relatório. A coleta leva de 1 a 4 minutos, conforme a resposta do DataJud; a capa informa a cobertura obtida.
+1. **Busca nacional (DJEN + DataJud):** na tela inicial, abra **Jurimetria**, escolha a aba **Coletar com API (DJEN + DataJud)**, tipo de pesquisa **Parte**, digite `Jundiaí Shopping Center Ltda`, mantenha 50 processos (a tela mostra o tempo estimado de cada opção) e gere o relatório. A coleta leva de 1 a 4 minutos, conforme a resposta do DataJud; a capa informa a cobertura obtida.
 2. **Raio-X (triagem do devedor):** volte à tela inicial, abra **Raio-X Patrimonial** e consulte o CNPJ `47.960.950/0001-21`. O veredito esperado é **Executar** (empresa ativa). Cada sinal mostra a condição e o fundamento.
 3. **Revisão humana e registro:** o parecer só pode ser impresso depois de marcada a caixa de revisão humana; o botão **Registro de consultas** abre o arquivo que registra cada consulta feita.
 

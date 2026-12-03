@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FileText, Loader2, FolderOpen, CheckCircle2, AlertTriangle } from 'lucide-react'
+import QuantidadeProcessos, { MAX_QTD } from './QuantidadeProcessos'
 
 type Tipo = 'tema' | 'parte' | 'advogado'
 
@@ -13,8 +14,7 @@ export default function CnjReportPanel(): React.ReactElement {
   const [tipo, setTipo] = useState<Tipo>('tema')
   const [query, setQuery] = useState('')
   const [uf, setUf] = useState('SP')
-  const [maxProc, setMaxProc] = useState('50')
-  const [todosProc, setTodosProc] = useState(false)
+  const [maxProc, setMaxProc] = useState(50)
   const [abrangencia, setAbrangencia] = useState<'todos' | 'selecionar'>('todos')
   const [ufsSel, setUfsSel] = useState<Set<string>>(new Set())
   const [incluirFederal, setIncluirFederal] = useState(false)
@@ -52,7 +52,7 @@ export default function CnjReportPanel(): React.ReactElement {
         uf,
         ufs,
         tribunais,
-        maxProcessos: todosProc ? 0 : Math.max(20, Number(maxProc) || 50),
+        maxProcessos: Math.min(MAX_QTD, maxProc),
         dataInicio: dataInicio || undefined,
         dataFim: dataFim || undefined,
         meio: meio || undefined,
@@ -103,25 +103,15 @@ export default function CnjReportPanel(): React.ReactElement {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        <div>
-          <label className={lbl}>Nº de processos</label>
-          <input type="number" value={maxProc} onChange={(e) => setMaxProc(e.target.value)} min={20} step={50}
-            disabled={todosProc} className={inp + (todosProc ? ' opacity-40' : '')} />
-        </div>
-        <div>
-          <label className={lbl}>Meio</label>
-          <select value={meio} onChange={(e) => setMeio(e.target.value as '' | 'D' | 'E')} className={inp + ' bg-white'}>
-            <option value="">Todos</option>
-            <option value="D">Diário</option>
-            <option value="E">Edital</option>
-          </select>
-        </div>
+      <QuantidadeProcessos valor={maxProc} onChange={setMaxProc} modo="api" disabled={loading} />
+      <div>
+        <label className={lbl}>Meio</label>
+        <select value={meio} onChange={(e) => setMeio(e.target.value as '' | 'D' | 'E')} className={inp + ' bg-white'}>
+          <option value="">Todos</option>
+          <option value="D">Diário</option>
+          <option value="E">Edital</option>
+        </select>
       </div>
-      <label className="flex items-center gap-1.5 text-[11px] text-slate-600 -mt-1">
-        <input type="checkbox" checked={todosProc} onChange={(e) => setTodosProc(e.target.checked)} />
-        Pesquisar <b>todos os processos</b> encontrados (ignora o limite; pode demorar bastante)
-      </label>
 
       <div>
         <label className={lbl}>Abrangência</label>

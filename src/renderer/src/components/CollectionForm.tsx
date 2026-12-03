@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { Search, Filter, Boxes, SlidersHorizontal, FileSpreadsheet, Sparkles } from 'lucide-react'
 import type { CollectionOptions, SearchMode, IaTemplate } from '@shared/types'
 import SearchableSelect, { type Item } from './SearchableSelect'
+import QuantidadeProcessos from './QuantidadeProcessos'
 import forosData from '../data/foros.json'
 import assuntosData from '../data/assuntos.json'
 import classesData from '../data/classes.json'
@@ -258,18 +259,14 @@ const CollectionForm: React.FC<Props> = ({ options, setOptions, disabled }) => {
 
       {/* Limites */}
       <Section icon={<SlidersHorizontal size={15} />} title="Limites e velocidade">
-        <div className="grid grid-cols-3 gap-2">
-          <div>
-            <Label>Máx. (0 = tudo)</Label>
-            <input
-              type="number"
-              min={0}
-              className={inputCls}
-              title="Máximo de processos a coletar. 0 = sem limite (puxa tudo o que a busca retornar)."
-              value={o.limites.maxResultados}
-              onChange={(e) => set({ limites: { ...o.limites, maxResultados: Number(e.target.value) } })}
-            />
-          </div>
+        <QuantidadeProcessos
+          valor={o.limites.maxResultados}
+          onChange={(n) => set({ limites: { ...o.limites, maxResultados: n } })}
+          modo="scraping"
+          paginasPorProcesso={Math.max(1, [o.sistemas.cpopg, o.sistemas.cposg, o.sistemas.cposgcr].filter(Boolean).length)}
+          delayMedioMs={(o.limites.delayMin + o.limites.delayMax) / 2}
+        />
+        <div className="grid grid-cols-2 gap-2">
           <div>
             <Label>Linha inicial</Label>
             <input

@@ -1041,8 +1041,9 @@ export async function coletarEntidade(
           : { nomeAdvogado: opts.query, ...dataParams }
         : { nomeParte: opts.query, ...dataParams }
   // maxProcessos === 0 → "todos os processos" (sem limite prático)
-  const semLimite = opts.maxProcessos === 0
-  const maxProc = semLimite ? Number.MAX_SAFE_INTEGER : (opts.maxProcessos && opts.maxProcessos > 0 ? opts.maxProcessos : 500)
+  // versão acadêmica: sem opção "todos" e teto de 200 processos, para a busca não durar sem aviso
+  const semLimite = false
+  const maxProc = Math.min(200, opts.maxProcessos && opts.maxProcessos > 0 ? opts.maxProcessos : 50)
 
   onProgress?.('Consultando o DJEN…', 4)
   const bruto = await djenBuscar(djenParams, semLimite ? 200000 : maxProc * 3, onProgress)
