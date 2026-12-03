@@ -63,7 +63,7 @@ jobs:
 
             1. Baixe o arquivo `.exe` abaixo e execute.
             2. O Windows pode mostrar "O Windows protegeu o computador" (o instalador não tem assinatura digital paga). Clique em **Mais informações → Executar assim mesmo**.
-            3. Abra pelo atalho "Coletor TJSP" na área de trabalho.
+            3. Abra pelo atalho "Coletor TJSP (DEF5920)" na área de trabalho.
 
             Não é preciso instalar Python, Node ou qualquer outra coisa.
 

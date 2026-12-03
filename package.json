@@ -1,6 +1,6 @@
 {
   "name": "coletor-tjsp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Coletor TJSP — protótipo acadêmico (DEF5920, FD-USP): jurimetria e triagem patrimonial com dados públicos (DJEN, DataJud, e-SAJ, Receita e bases abertas).",
   "main": "./out/main/index.js",
   "author": "Igor Moraes Rocha",
@@ -74,7 +74,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico"
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Coletor TJSP (DEF5920)"
     },
     "artifactName": "Coletor-TJSP-DEF5920-Setup-${version}.${ext}"
   },

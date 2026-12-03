@@ -41,7 +41,7 @@ Veredito: baixa posterior → **Desconsideração**; peso ≥ 40 → **Atenção
 
 ## Instalar e usar
 
-Baixe o instalador `Coletor-TJSP-DEF5920-Setup-1.0.1.exe` na página **Releases** do repositório e execute. O Windows pode avisar que o arquivo não é assinado: clique em "Mais informações" → "Executar assim mesmo". Não é preciso instalar Python, Node nem R: o Python usado nos relatórios já vem embutido.
+Baixe o instalador `Coletor-TJSP-DEF5920-Setup-1.0.2.exe` na página **Releases** do repositório e execute. O Windows pode avisar que o arquivo não é assinado: clique em "Mais informações" → "Executar assim mesmo". Não é preciso instalar Python, Node nem R: o Python usado nos relatórios já vem embutido.
 
 ### Roteiro rápido para avaliação (cerca de 5 minutos)
 
