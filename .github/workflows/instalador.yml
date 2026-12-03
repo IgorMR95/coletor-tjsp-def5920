@@ -1,0 +1,68 @@
+# Monta o instalador do Windows (.exe) nos servidores do GitHub e publica na página de Releases.
+# Dispara ao criar uma tag v* (ex.: v1.0.0) ou manualmente pela aba Actions.
+name: Instalador Windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # Python embutido no app (os relatórios em PDF usam pandas/numpy/openpyxl/Pillow).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Montar python-runtime
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse "$env:pythonLocation" python-runtime
+          .\python-runtime\python.exe -m pip install --no-warn-script-location --disable-pip-version-check pandas numpy openpyxl pillow
+          .\python-runtime\python.exe -c "import pandas, numpy, openpyxl, PIL; print('libs ok')"
+          Get-ChildItem python-runtime -Recurse -Directory -Filter tests | Remove-Item -Recurse -Force
+          Get-ChildItem python-runtime -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Testes das regras de sinal
+        run: npm test
+
+      - name: Build e empacotamento
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm run build
+          npx electron-builder --win --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: release/*.exe
+
+      - name: Publicar na Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          body: |
+            Instalador do Coletor TJSP (protótipo acadêmico DEF5920, FD-USP).
+
+            1. Baixe o arquivo `.exe` abaixo e execute.
+            2. O Windows pode mostrar "O Windows protegeu o computador" (o instalador não tem assinatura digital paga). Clique em **Mais informações → Executar assim mesmo**.
+            3. Abra pelo atalho "Coletor TJSP" na área de trabalho.
+
+            Não é preciso instalar Python, Node ou qualquer outra coisa.
