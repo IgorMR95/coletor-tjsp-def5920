@@ -218,7 +218,7 @@ export interface DataJudDoc {
 // Busca metadados de vários processos (join vindo do DJEN), em lotes de 50.
 // size alto: um mesmo número pode voltar em G1 e G2 (vários docs) — com size baixo a
 // resposta truncava e “perdia” processos de forma não-determinística.
-async function datajudPorProcessos(tribunal: string, numeros: string[]): Promise<DataJudDoc[]> {
+async function datajudPorProcessos(tribunal: string, numeros: string[], falhas?: Set<string>): Promise<DataJudDoc[]> {
   const out: DataJudDoc[] = []
   const LOTE = 50
   for (let i = 0; i < numeros.length; i += LOTE) {
@@ -229,6 +229,7 @@ async function datajudPorProcessos(tribunal: string, numeros: string[]): Promise
       _source: ['numeroProcesso', 'tribunal', 'grau', 'dataAjuizamento', 'classe', 'assuntos', 'orgaoJulgador', 'movimentos.codigo', 'movimentos.nome', 'movimentos.dataHora'],
       query: { terms: { numeroProcesso: lote } }
     })
+    if (r === null) falhas?.add(tribunal) // não respondeu nem após as retentativas
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const hits = (r?.hits as any)?.hits ?? []
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -726,6 +727,7 @@ export interface RelatorioEntidade {
   processosCasados: number
   coberturaJoin: number
   djenServerErro: boolean // o gateway do DJEN falhou (5xx) durante a coleta — resultado pode estar incompleto
+  datajudFalhas: string[] // tribunais cujo DataJud não respondeu nem na segunda passada
   porTribunal: { nome: string; n: number }[]
   porPolo: { nome: string; n: number }[]
   tiposComunicacao: { nome: string; n: number }[]
@@ -1081,13 +1083,25 @@ export async function coletarEntidade(
   }
   const tribs = [...porTrib.keys()]
   let feito = 0
+  const falhasDJ = new Set<string>()
   const docsPorTrib = await pool(tribs, 4, async (trib) => {
-    const docs = await datajudPorProcessos(trib, porTrib.get(trib)!)
+    const docs = await datajudPorProcessos(trib, porTrib.get(trib)!, falhasDJ)
     feito++
     onProgress?.(`DataJud: ${trib.toUpperCase()} (${feito}/${tribs.length})…`, 24 + Math.floor((feito / tribs.length) * 50))
     return docs
   })
   const docs = docsPorTrib.flat()
+  // Segunda passada: a 1ª consulta a um índice grande (ex.: TJSP) costuma estourar o tempo e a
+  // seguinte responder. Sem isso, os processos do tribunal ficavam sem dados, sem aviso.
+  for (const trib of [...falhasDJ]) {
+    onProgress?.(`DataJud: ${trib.toUpperCase()} não respondeu; tentando de novo…`, 74)
+    const segunda = new Set<string>()
+    const vistos = new Set(docs.map((d) => d.numeroProcesso))
+    const faltam = porTrib.get(trib)!.filter((n) => !vistos.has(n))
+    const extra = await datajudPorProcessos(trib, faltam, segunda)
+    docs.push(...extra)
+    if (!segunda.size) falhasDJ.delete(trib)
+  }
 
   const casadosSet = new Set(docs.map((d) => d.numeroProcesso))
   const m = metricasDataJud(docs) // compat (desfechos/tempos legados no Excel)
@@ -1126,7 +1140,7 @@ export async function coletarEntidade(
   // Buscar por NÚMERO DO PROCESSO traz as dos dois lados (melhora partes/advogados
   // adversários). Limitado a CAP processos p/ respeitar o rate limit do DJEN.
   if (casadosSet.size) {
-    const CAP = 150
+    const CAP = 20 // versão acadêmica: cabe em uma janela do limite do DJEN (sem espera de 60 s)
     const nums = [...casadosSet] // enriquece só os processos confirmados no DataJud (os que aparecem nos gráficos)
     const step = Math.max(1, Math.ceil(nums.length / CAP))
     const amostra = nums.filter((_, i) => i % step === 0).slice(0, CAP)
@@ -1205,6 +1219,7 @@ export async function coletarEntidade(
     processosCasados: casadosSet.size,
     coberturaJoin: distintos.length ? Math.round((casadosSet.size / distintos.length) * 100) : 0,
     djenServerErro,
+    datajudFalhas: [...falhasDJ].map((t) => t.toUpperCase()),
     porTribunal,
     porPolo: capGeral.porPolo,
     tiposComunicacao,

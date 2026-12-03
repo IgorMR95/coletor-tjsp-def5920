@@ -10,7 +10,7 @@ type AcoesRes = PerfilAcoes | { erro: string }
 
 export const RaioXApp: React.FC = () => {
   const [busca, setBusca] = useState('')
-  const [limite, setLimite] = useState(200) // campo aberto; 0 = todos
+  const [limite, setLimite] = useState(50) // campo aberto; 0 = todos
   const [trilha, setTrilha] = useState<No[]>([])
   // Fase 1 (rápida): ficha da Receita. Fase 2 (lenta): ações judiciais (ao fundo).
   const [ficha, setFicha] = useState<PerfilFicha | null>(null)

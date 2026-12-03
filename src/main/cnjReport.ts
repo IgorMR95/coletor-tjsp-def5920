@@ -539,7 +539,7 @@ export function renderEntidade(d: RelatorioEntidade, t: Theme): string {
     { k: 'Alvo', v: d.alvo },
     { k: 'Publicações (DJEN, 12 meses)', v: nf(d.djenTotalComunicacoes) },
     { k: 'Processos distintos', v: nf(d.processosDistintos) },
-    { k: 'Cobertura no DataJud', v: `${d.coberturaJoin}% (${nf(d.processosCasados)})` },
+    { k: 'Cobertura no DataJud', v: `${d.coberturaJoin}% (${nf(d.processosCasados)})${d.datajudFalhas?.length ? ` — sem resposta do DataJud: ${d.datajudFalhas.join(', ')}` : ''}` },
     { k: 'Gerado em', v: d.geradoEm }
   ])
   const sheets: string[] = [`<div class="sheet"><div class="topbar"></div>${cov}</div>`]

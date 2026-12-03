@@ -13,7 +13,7 @@ export default function CnjReportPanel(): React.ReactElement {
   const [tipo, setTipo] = useState<Tipo>('tema')
   const [query, setQuery] = useState('')
   const [uf, setUf] = useState('SP')
-  const [maxProc, setMaxProc] = useState('300')
+  const [maxProc, setMaxProc] = useState('50')
   const [todosProc, setTodosProc] = useState(false)
   const [abrangencia, setAbrangencia] = useState<'todos' | 'selecionar'>('todos')
   const [ufsSel, setUfsSel] = useState<Set<string>>(new Set())
@@ -52,7 +52,7 @@ export default function CnjReportPanel(): React.ReactElement {
         uf,
         ufs,
         tribunais,
-        maxProcessos: todosProc ? 0 : Math.max(20, Number(maxProc) || 300),
+        maxProcessos: todosProc ? 0 : Math.max(20, Number(maxProc) || 50),
         dataInicio: dataInicio || undefined,
         dataFim: dataFim || undefined,
         meio: meio || undefined,
