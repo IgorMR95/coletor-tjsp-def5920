@@ -29,6 +29,7 @@ import type {
 declare global {
   interface Window {
     api: {
+      web?: boolean // true na versão web (site); ausente no app desktop
       checkDeps: () => Promise<DepsStatus>
       abrirRegistro: () => Promise<string>
       registrarRevisao: (info: Record<string, unknown>) => Promise<boolean>

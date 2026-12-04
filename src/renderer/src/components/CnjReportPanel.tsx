@@ -156,10 +156,10 @@ export default function CnjReportPanel(): React.ReactElement {
         </select>
       </div>
 
-      <button onClick={() => window.api.pickFolder().then(setOutDir)} disabled={loading}
+      {!window.api.web && <button onClick={() => window.api.pickFolder().then(setOutDir)} disabled={loading}
         className="text-[11px] text-slate-600 flex items-center gap-1.5 hover:text-indigo-700">
         <FolderOpen size={13} /> {outDir ? <span className="truncate">{outDir}</span> : 'Pasta de saída (Excel + relatório)'}
-      </button>
+      </button>}
 
       <button onClick={gerar} disabled={!podeGerar}
         className={`w-full mt-1 py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition ${podeGerar ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}>
@@ -180,8 +180,8 @@ export default function CnjReportPanel(): React.ReactElement {
         <div className="flex items-start gap-2 text-[12px] text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">
           <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-600" />
           <div>
-            Pronto e aberto.{' '}
-            {feito.pdf && <button className="underline font-semibold" onClick={() => window.api.openPath(feito.pdf!)}>PDF</button>}
+            {window.api.web ? 'Pronto. Abra o relatório:' : 'Pronto e aberto.'}{' '}
+            {feito.pdf && <button className="underline font-semibold" onClick={() => window.api.openPath(feito.pdf!)}>{window.api.web ? 'Relatório (PDF)' : 'PDF'}</button>}
             {feito.xlsx && <> · <button className="underline font-semibold" onClick={() => window.api.openPath(feito.xlsx!)}>Excel</button></>}
           </div>
         </div>
