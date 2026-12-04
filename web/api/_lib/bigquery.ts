@@ -85,10 +85,21 @@ let _ref: string | null = null
 let _refAt = 0
 async function latestRef(): Promise<string> {
   if (_ref && Date.now() - _refAt < 24 * 3600 * 1000) return _ref
-  const j = await bq("SELECT MAX(partition_id) AS p FROM `basedosdados.br_rf_cnpj.INFORMATION_SCHEMA.PARTITIONS` WHERE table_name='estabelecimentos' AND partition_id != '__NULL__'")
-  const p = linhas(j)[0]?.p // 'YYYYMM' (partição mensal)
-  if (!p || !/^\d{6}$/.test(p)) throw new Error('Não foi possível achar a partição mais recente.')
-  _ref = p
+  // A Base dos Dados esconde dos usuários gratuitos os meses mais recentes (política de linhas):
+  // a partição existe e tem linhas, mas a consulta volta vazia. Por isso testa, do mais novo para
+  // o mais antigo, a primeira partição que de fato devolve linhas (cada teste lê só a coluna de data
+  // de uma partição da tabela de sócios, ~0,2 GB).
+  const j = await bq("SELECT partition_id AS p FROM `basedosdados.br_rf_cnpj.INFORMATION_SCHEMA.PARTITIONS` WHERE table_name='socios' AND REGEXP_CONTAINS(partition_id, r'^\\d{6}$') ORDER BY partition_id DESC LIMIT 12")
+  let achada: string | null = null
+  for (const { p } of linhas(j)) {
+    const c = await bq(
+      'SELECT COUNT(*) AS n FROM `basedosdados.br_rf_cnpj.socios` WHERE data_referencia=PARSE_DATE(\'%Y%m\',@p)',
+      { params: [P('p', p)], maxBytes: 1e9 }
+    )
+    if (Number(linhas(c)[0]?.n) > 0) { achada = p; break }
+  }
+  if (!achada) throw new Error('Não foi possível achar um mês disponível da base do CNPJ.')
+  _ref = achada
   _refAt = Date.now()
   return _ref
 }
@@ -101,9 +112,10 @@ async function ensureSlim(): Promise<void> {
   let idadeDias = Infinity
   let existe = false
   try {
-    const j = await bq(`SELECT last_modified_time FROM \`${pr}.raiox.__TABLES__\` WHERE table_id='socios_slim'`)
+    const j = await bq(`SELECT last_modified_time, row_count FROM \`${pr}.raiox.__TABLES__\` WHERE table_id='socios_slim'`)
     const ms = Number(linhas(j)[0]?.last_modified_time)
-    if (ms) { existe = true; idadeDias = (Date.now() - ms) / 86_400_000 }
+    // tabela vazia (ex.: montada com um mês que a fonte esconde) conta como ausente
+    if (ms && Number(linhas(j)[0]?.row_count) > 0) { existe = true; idadeDias = (Date.now() - ms) / 86_400_000 }
   } catch {
     /* dataset/tabela ainda não existe */
   }
