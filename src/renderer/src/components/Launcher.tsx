@@ -1,8 +1,8 @@
 import React from 'react'
-import { Scale, Building2, ClipboardCheck } from 'lucide-react'
+import { Scale, Building2 } from 'lucide-react'
 
 // Identificador de cada app-irmão. O 'coletor' é o App atual (intocado); 'raiox' é o novo.
-export type AppId = 'coletor' | 'triagem' | 'raiox'
+export type AppId = 'coletor' | 'raiox'
 
 // Menu inicial: escolhe qual dos dois apps abrir. Não guarda estado — apenas dispara onAbrir.
 export const Launcher: React.FC<{ onAbrir: (id: AppId) => void }> = ({ onAbrir }) => {
@@ -13,18 +13,12 @@ export const Launcher: React.FC<{ onAbrir: (id: AppId) => void }> = ({ onAbrir }
         <div className="mt-1 text-sm text-slate-500">Jurimetria e triagem patrimonial com dados públicos · escolha a ferramenta</div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full max-w-4xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full max-w-3xl">
         <Card
           icon={<Scale size={30} />}
           titulo="Jurimetria"
           descricao="Raspagem do e-SAJ e jurimetria nacional pelas APIs do CNJ (DJEN + DataJud)."
           onClick={() => onAbrir('coletor')}
-        />
-        <Card
-          icon={<ClipboardCheck size={30} />}
-          titulo="Triagem de executados"
-          descricao="CNPJ + data de ajuizamento: sinais, veredito, dossiê e parecer com revisão humana."
-          onClick={() => onAbrir('triagem')}
         />
         <Card
           icon={<Building2 size={30} />}

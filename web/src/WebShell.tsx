@@ -1,15 +1,13 @@
 import React, { useState } from 'react'
-import { ArrowLeft, Scale, Building2, ClipboardCheck, Download } from 'lucide-react'
+import { ArrowLeft, Scale, Building2, Download } from 'lucide-react'
 import CnjReportPanel from '@app/components/CnjReportPanel'
 import { RaioXApp } from '@app/raiox/RaioXApp'
-import { TriagemApp } from '@app/raiox/TriagemApp'
 import { baixarRegistro, totalRegistros } from './registro'
 
-type Ferramenta = 'jurimetria' | 'triagem' | 'raiox'
+type Ferramenta = 'jurimetria' | 'raiox'
 
 const TITULO: Record<Ferramenta, string> = {
   jurimetria: 'Jurimetria nacional (DJEN + DataJud)',
-  triagem: 'Triagem de executados',
   raiox: 'Raio-X da empresa'
 }
 
@@ -43,7 +41,6 @@ export default function WebShell(): React.ReactElement {
             </div>
           </div>
         )}
-        {aberto === 'triagem' && <TriagemApp />}
         {aberto === 'raiox' && <RaioXApp />}
       </div>
     </div>
@@ -61,11 +58,9 @@ function Inicio({ onAbrir }: { onAbrir: (f: Ferramenta) => void }): React.ReactE
         </div>
       </div>
 
-      <div className="grid w-full max-w-4xl grid-cols-1 gap-5 md:grid-cols-3">
+      <div className="grid w-full max-w-3xl grid-cols-1 gap-5 md:grid-cols-2">
         <Card icon={<Scale size={28} />} titulo="Jurimetria nacional" onClick={() => onAbrir('jurimetria')}
           descricao="Relatório por parte, advogado ou tema, a partir das publicações do DJEN cruzadas com o DataJud (CNJ)." />
-        <Card icon={<ClipboardCheck size={28} />} titulo="Triagem de executados" onClick={() => onAbrir('triagem')}
-          descricao="CNPJ + data de ajuizamento → sinais, veredito, dossiê e parecer (com revisão humana obrigatória)." />
         <Card icon={<Building2 size={28} />} titulo="Raio-X da empresa" onClick={() => onAbrir('raiox')}
           descricao="Ficha da Receita, ações judiciais, rede societária, dívida ativa, sanções e integridade." />
       </div>
