@@ -79,8 +79,8 @@ const xlsxUrls = new Set<string>()
 const blobUrl = (data: BlobPart, type: string): string => URL.createObjectURL(new Blob([data], { type }))
 
 // Barra de ações inserida no HTML do relatório (some na impressão).
-const BARRA = `<div class="no-print" style="position:sticky;top:0;z-index:9;background:#0f172a;color:#fff;padding:10px 16px;font:600 13px system-ui;display:flex;gap:12px;align-items:center">
-<span>Relatório pronto.</span><button onclick="window.print()" style="background:#2f6df6;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer">Salvar em PDF / imprimir</button>
+const BARRA = `<div class="no-print" style="position:sticky;top:0;z-index:9;background:#0a2f38;color:#fff;padding:10px 16px;font:600 13px system-ui;display:flex;gap:12px;align-items:center">
+<span style="letter-spacing:.14em;font-weight:900">LASTRO</span><span>Relatório pronto.</span><button onclick="window.print()" style="background:#E4572E;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer">Salvar em PDF / imprimir</button>
 <span style="opacity:.7;font-weight:400">No diálogo, escolha "Salvar como PDF".</span></div>
 <style>@media print{.no-print{display:none!important}}</style>`
 
@@ -110,7 +110,7 @@ const api = {
       }
       onProgress('Montando o relatório…', 96)
       const themes = makeThemes('', '')
-      const html = renderEntidade(d, themes[o.theme || 'neutro'] || themes.neutro).replace(/<body([^>]*)>/i, `<body$1>${BARRA}`)
+      const html = renderEntidade(d, { ...(themes[o.theme || 'neutro'] || themes.neutro), brand: 'Lastro' }).replace(/<body([^>]*)>/i, `<body$1>${BARRA}`)
       const xlsx = XLSX.write(entidadeXlsx(d), { type: 'array', bookType: 'xlsx' }) as ArrayBuffer
       onProgress('Concluído.', 100)
       const xlsxUrl = blobUrl(xlsx, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')

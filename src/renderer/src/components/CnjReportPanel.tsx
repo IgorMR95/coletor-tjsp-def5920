@@ -71,7 +71,7 @@ export default function CnjReportPanel(): React.ReactElement {
   const inp = 'w-full mt-1 px-2.5 py-1.5 text-sm border border-slate-200 rounded-lg'
   const tipoBtn = (k: Tipo, label: string): React.ReactElement => (
     <button onClick={() => setTipo(k)} disabled={loading}
-      className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-bold border transition ${tipo === k ? 'border-indigo-500 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>
+      className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-bold border transition ${tipo === k ? 'border-brand-500 bg-brand-50 text-brand-700 ring-1 ring-brand-200' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>
       {label}
     </button>
   )
@@ -117,16 +117,16 @@ export default function CnjReportPanel(): React.ReactElement {
         <label className={lbl}>Abrangência</label>
         <div className="flex gap-1.5 mt-1">
           <button onClick={() => setAbrangencia('todos')} disabled={loading}
-            className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold border ${abrangencia === 'todos' ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white text-slate-600'}`}>Todo o Brasil</button>
+            className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold border ${abrangencia === 'todos' ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-200 bg-white text-slate-600'}`}>Todo o Brasil</button>
           <button onClick={() => setAbrangencia('selecionar')} disabled={loading}
-            className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold border ${abrangencia === 'selecionar' ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white text-slate-600'}`}>Selecionar estados</button>
+            className={`flex-1 px-2 py-1.5 rounded-lg text-xs font-semibold border ${abrangencia === 'selecionar' ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-200 bg-white text-slate-600'}`}>Selecionar estados</button>
         </div>
         {abrangencia === 'selecionar' && (
           <div className="mt-2 border border-slate-200 rounded-lg p-2">
             <div className="grid grid-cols-6 gap-1">
               {UFS.map((u) => (
                 <button key={u} onClick={() => toggleUf(u)} disabled={loading}
-                  className={`text-[10px] py-1 rounded border ${ufsSel.has(u) ? 'border-indigo-500 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>{u}</button>
+                  className={`text-[10px] py-1 rounded border ${ufsSel.has(u) ? 'border-brand-500 bg-brand-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>{u}</button>
               ))}
             </div>
             <label className="flex items-center gap-1.5 mt-2 text-[11px] text-slate-600">
@@ -149,20 +149,20 @@ export default function CnjReportPanel(): React.ReactElement {
       </div>
       <p className="text-[10px] text-slate-400 -mt-1">Se vazio, usa os últimos 12 meses.</p>
 
-      <div>
+      {TEMAS.length > 1 && <div>
         <label className={lbl}>Padrão visual do relatório</label>
         <select value={tema} onChange={(e) => setTema(e.target.value)} className={inp + ' bg-white'}>
           {TEMAS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
         </select>
-      </div>
+      </div>}
 
       {!window.api.web && <button onClick={() => window.api.pickFolder().then(setOutDir)} disabled={loading}
-        className="text-[11px] text-slate-600 flex items-center gap-1.5 hover:text-indigo-700">
+        className="text-[11px] text-slate-600 flex items-center gap-1.5 hover:text-brand-700">
         <FolderOpen size={13} /> {outDir ? <span className="truncate">{outDir}</span> : 'Pasta de saída (Excel + relatório)'}
       </button>}
 
       <button onClick={gerar} disabled={!podeGerar}
-        className={`w-full mt-1 py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition ${podeGerar ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}>
+        className={`w-full mt-1 py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition ${podeGerar ? 'bg-brand-600 text-white hover:bg-brand-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}>
         {loading ? <Loader2 size={16} className="animate-spin" /> : <FileText size={16} />}
         {loading ? 'Coletando…' : 'Coletar e gerar relatório'}
       </button>
@@ -170,7 +170,7 @@ export default function CnjReportPanel(): React.ReactElement {
       {loading && prog && (
         <div>
           <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-            <div className="h-full bg-indigo-500 transition-all" style={{ width: `${prog.percentage}%` }} />
+            <div className="h-full bg-brand-500 transition-all" style={{ width: `${prog.percentage}%` }} />
           </div>
           <p className="text-[11px] text-slate-500 mt-1">{prog.message}</p>
           <p className="text-[10px] text-slate-400 mt-0.5">Fluxo: DJEN (publicações) → complementa com DataJud. O DataJud é lento (~30s/tribunal).</p>
