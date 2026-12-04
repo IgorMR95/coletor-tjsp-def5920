@@ -624,7 +624,7 @@ export const PerfilView: React.FC<Props> = ({ alvo, ficha: f, fichaErro, kind, a
                               <span className="truncate text-sm font-semibold text-brand-700">{s.nome_socio || '—'}</span>
                               {n != null && (
                                 <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${isHub ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-500'}`} title="Empresas em que este nome é sócio">
-                                  {n} {n === 1 ? 'empresa' : 'empresas'}{isHub ? ' ⚠' : ''}
+                                  {n} {n === 1 ? 'empresa' : 'empresas'}{isHub ? ' · atenção' : ''}
                                 </span>
                               )}
                             </div>
@@ -643,7 +643,7 @@ export const PerfilView: React.FC<Props> = ({ alvo, ficha: f, fichaErro, kind, a
                 </ul>
                 <p className="mt-2 text-[11.5px] text-slate-400">
                   Clique no nome para o perfil do sócio (ações + rede). O selo mostra em quantas empresas o nome é sócio —
-                  <b className="text-red-600"> ⚠</b> marca possível "sócio-hub".
+                  <b className="text-red-600"> · atenção</b> marca possível "sócio-hub".
                 </p>
               </Card>
             )}
@@ -797,7 +797,7 @@ export const PerfilView: React.FC<Props> = ({ alvo, ficha: f, fichaErro, kind, a
                           <tbody>
                             {antec.divida.itens.map((x, i) => (
                               <tr key={i} className="border-t border-slate-100">
-                                <td className="py-1 pr-2 font-mono text-[11px] text-slate-600" title={x.ajuizado ? 'Ajuizada' : 'Não ajuizada'}>{x.numero || '—'}{x.ajuizado ? ' ⚖' : ''}</td>
+                                <td className="py-1 pr-2 font-mono text-[11px] text-slate-600" title={x.ajuizado ? 'Ajuizada' : 'Não ajuizada'}>{x.numero || '—'}{x.ajuizado ? ' (aj.)' : ''}</td>
                                 <td className="py-1 pr-2 text-slate-600">{x.tipoCredito || '—'}</td>
                                 <td className="py-1 pr-2 text-slate-500">{x.situacao || '—'}</td>
                                 <td className="py-1 pr-2 text-[11px] text-slate-400">{x.fonte}</td>
@@ -807,7 +807,7 @@ export const PerfilView: React.FC<Props> = ({ alvo, ficha: f, fichaErro, kind, a
                           </tbody>
                         </table>
                         {antec.divida.inscricoes > antec.divida.itens.length && (
-                          <p className="pt-1 text-[11px] text-slate-400">Mostrando as {antec.divida.itens.length} maiores de {antec.divida.inscricoes} inscrições. ⚖ = ajuizada.</p>
+                          <p className="pt-1 text-[11px] text-slate-400">Mostrando as {antec.divida.itens.length} maiores de {antec.divida.inscricoes} inscrições. (aj.) = já ajuizada.</p>
                         )}
                       </div>
                     )}
