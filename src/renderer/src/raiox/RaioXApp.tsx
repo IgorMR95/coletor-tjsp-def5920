@@ -11,6 +11,7 @@ type AcoesRes = PerfilAcoes | { erro: string }
 
 export const RaioXApp: React.FC = () => {
   const [busca, setBusca] = useState('')
+  const [erroBusca, setErroBusca] = useState('')
   const [limite, setLimite] = useState(50) // 20/50/100/200, com tempo estimado
   const [trilha, setTrilha] = useState<No[]>([])
   // Fase 1 (rápida): ficha da Receita. Fase 2 (lenta): ações judiciais (ao fundo).
@@ -113,11 +114,14 @@ export const RaioXApp: React.FC = () => {
   }, [atual?.cnpj, atual?.nome, atual?.max])
 
   function consultar(): void {
-    const termo = busca.trim()
-    if (!termo) return
-    const d = digitos(termo)
-    const no: No = d.length === 14 ? { kind: 'empresa', cnpj: d, label: fmtCNPJ(d), max: limite } : { kind: 'empresa', nome: termo, label: termo, max: limite }
-    setTrilha([no])
+    // Busca só por número de CNPJ (14 dígitos): o nome não identifica a empresa com segurança.
+    const d = digitos(busca)
+    if (d.length !== 14) {
+      setErroBusca(d.length ? `O CNPJ tem 14 dígitos; foram digitados ${d.length}.` : 'Digite o número do CNPJ (14 dígitos).')
+      return
+    }
+    setErroBusca('')
+    setTrilha([{ kind: 'empresa', cnpj: d, label: fmtCNPJ(d), max: limite }])
   }
 
   function abrirSocio(nome: string): void {
@@ -148,9 +152,10 @@ export const RaioXApp: React.FC = () => {
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               value={busca}
-              onChange={(e) => setBusca(e.target.value)}
+              onChange={(e) => { setBusca(e.target.value.replace(/[^d./-]/g, '').slice(0, 18)); setErroBusca('') }}
+              inputMode="numeric"
               onKeyDown={(e) => e.key === 'Enter' && consultar()}
-              placeholder="CNPJ (14 dígitos) ou nome da empresa"
+              placeholder="Número do CNPJ (14 dígitos), ex.: 47.960.950/0001-21"
               className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
             />
           </div>
@@ -161,6 +166,7 @@ export const RaioXApp: React.FC = () => {
             <Search size={16} /> Consultar
           </button>
         </div>
+        {erroBusca && <p className="mt-2 text-[12px] font-semibold text-red-600">{erroBusca}</p>}
         <div className="mt-3 max-w-md">
           <QuantidadeProcessos valor={limite} onChange={setLimite} modo="api" rotulo="Processos a analisar" />
           <p className="mt-1 text-[11px] text-slate-400">A ficha da empresa aparece na hora; as ações judiciais carregam ao fundo.</p>
@@ -177,13 +183,13 @@ export const RaioXApp: React.FC = () => {
         {trilha.length === 0 && (
           <div className="mx-auto max-w-3xl py-6">
             <h2 className="text-xl font-bold text-slate-800">Como funciona</h2>
-            <p className="mt-1 text-sm text-slate-500">Um raio-x da empresa (ou pessoa) juntando o cadastro na Receita com as ações judiciais dela.</p>
+            <p className="mt-1 text-sm text-slate-500">Um raio-x da empresa a partir do número do CNPJ, juntando o cadastro na Receita com as ações judiciais dela.</p>
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="mb-1 text-[11px] font-black uppercase tracking-wider text-brand-700">O que pesquisar</div>
                 <p className="text-[13px] leading-relaxed text-slate-600">
-                  Um <b>CNPJ</b> (14 dígitos, como está nos autos) — traz tudo. Ou o <b>nome</b> de uma empresa/pessoa —
-                  traz só as ações judiciais (o nome não resolve o CNPJ na base pública).
+                  O <b>número do CNPJ</b> (14 dígitos, como está nos autos), com ou sem pontuação. A busca é só por CNPJ:
+                  o nome não identifica a empresa com segurança, porque há homônimos.
                 </p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">

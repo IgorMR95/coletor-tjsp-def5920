@@ -152,6 +152,7 @@ function Landing({ onIr }: { onIr: (a: App) => void }): React.ReactElement {
             pergunta="Essa empresa ainda existe, quem está por trás dela e o que pesa contra ela?"
             fontes="Receita Federal, base aberta do CNPJ, DJEN, DataJud, PGFN, CGU, MTE, IBAMA e TSE"
             funcoes={[
+              ['Busca pelo CNPJ', 'só pelo número do CNPJ, que identifica a empresa sem risco de homônimo.'],
               ['Ficha do CNPJ', 'situação cadastral e data, capital, endereço e quadro societário com data de entrada.'],
               ['Empresas correlatas e mesmo endereço', 'outras empresas com os mesmos sócios e no mesmo endereço.'],
               ['Ações judiciais', 'autor × réu, resultado das sentenças, tipos de ação, marcadores relevantes, tribunais e processos por ano.'],

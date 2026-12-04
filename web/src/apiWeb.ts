@@ -79,10 +79,27 @@ const xlsxUrls = new Set<string>()
 const blobUrl = (data: BlobPart, type: string): string => URL.createObjectURL(new Blob([data], { type }))
 
 // Barra de ações inserida no HTML do relatório (some na impressão).
-const BARRA = `<div class="no-print" style="position:sticky;top:0;z-index:9;background:#0b4d2f;color:#fff;padding:10px 16px;font:600 13px system-ui;display:flex;gap:12px;align-items:center">
+const BARRA = `<div class="no-print" style="position:sticky;top:0;z-index:9;background:#0b4d2f;color:#fff;padding:10px 16px;font:600 13px 'Plus Jakarta Sans',system-ui;display:flex;gap:12px;align-items:center">
 <span style="font-weight:800">Lastro</span><span style="opacity:.8;font-weight:400">· trabalho final DEF5920 (FD-USP) ·</span><span>Relatório pronto.</span><button onclick="window.print()" style="background:#16b866;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer">Salvar em PDF / imprimir</button>
 <span style="opacity:.7;font-weight:400">No diálogo, escolha "Salvar como PDF".</span></div>
 <style>@media print{.no-print{display:none!important}}</style>`
+
+// Tema do relatório na identidade do site (verde Lastro), no lugar do azul do app desktop.
+const TEMA_LASTRO = {
+  brand: 'Lastro',
+  coverGrad: 'linear-gradient(135deg,#0b4d2f 0%,#0c8a4d 55%,#16b866 100%)',
+  cardBorder: '#dcefe3', ink: '#16211b', body: '#334139', muted: '#8aa396',
+  acc: '#11a65e', acc2: '#16b866', track: '#eefbf3',
+  topbar: 'linear-gradient(90deg,#0b4d2f,#11a65e,#16b866)', footBg: '#0b4d2f', footText: '#cdf1dc',
+  coverSub: '#cdf1dc'
+}
+const FONTE = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Lastro · relatório de jurimetria (trabalho final DEF5920)</title>'
+const vestir = (html: string): string =>
+  html
+    .replace('<head>', '<head>' + FONTE)
+    .replace('<b>Confidencial.</b>', '<b>Trabalho final da disciplina DEF5920 (FD-USP), uso exclusivamente acadêmico.</b>')
+    .replace(/font-family:'Segoe UI',Arial,sans-serif/g, "font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif")
+    .replace(/<body([^>]*)>/i, `<body$1>${BARRA}`)
 
 const api = {
   web: true,
@@ -110,7 +127,7 @@ const api = {
       }
       onProgress('Montando o relatório…', 96)
       const themes = makeThemes('', '')
-      const html = renderEntidade(d, { ...(themes[o.theme || 'neutro'] || themes.neutro), brand: 'Lastro' }).replace(/<body([^>]*)>/i, `<body$1>${BARRA}`)
+      const html = vestir(renderEntidade(d, { ...themes.neutro, ...TEMA_LASTRO }))
       const xlsx = XLSX.write(entidadeXlsx(d), { type: 'array', bookType: 'xlsx' }) as ArrayBuffer
       onProgress('Concluído.', 100)
       const xlsxUrl = blobUrl(xlsx, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')

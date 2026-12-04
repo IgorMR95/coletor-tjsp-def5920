@@ -58,8 +58,8 @@ const PASSOS: Passo[] = [
   {
     app: 'raiox',
     grupo: 'Raio-X',
-    titulo: 'Pesquise por CNPJ ou por nome',
-    texto: <>Com o <b>CNPJ</b> (14 dígitos), o Raio-X monta o perfil completo da empresa. Com o <b>nome</b>, traz só as ações judiciais, porque a base pública não converte nome em CNPJ. A ficha aparece na hora; as ações carregam ao fundo.</>,
+    titulo: 'Pesquise pelo número do CNPJ',
+    texto: <>A busca é feita só pelo <b>número do CNPJ</b> (14 dígitos, com ou sem pontuação), que identifica a empresa com segurança; o nome não, por causa dos homônimos. A ficha aparece na hora; as ações judiciais carregam ao fundo.</>,
     visual: <div className="rounded-2xl bg-white px-4 py-3 text-[13px] text-slate-400 ring-1 ring-slate-200">47.960.950/0001-21</div>
   },
   {
